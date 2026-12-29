@@ -53,16 +53,23 @@ const engine = process.env.WEBKIT ? webkit : chromium;
     );
     const count = requests.length;
     p.setDefaultTimeout(5000);
-    const fill = async (date, time, city = "香港") => {
+    const fill = async (date, time, city) => {
       await p.fill("#date", date);
       await p.fill("#time", time);
-      await p.fill("#city", city);
+      if (city !== undefined) await p.fill("#city", city);
       await p.tap(".primary");
     };
     const both = async (a, d) => {
       assert.equal(await p.innerText("#asc"), a + "座");
       assert.equal(await p.innerText("#dsc"), d + "座");
     };
+    async function fresh() {
+      assert.equal(await p.inputValue("#city"), "香港");
+      assert.equal(await p.inputValue("#time"), "");
+      assert.equal(await p.inputValue("#date"), "");
+      assert(!(await p.isChecked("#unknown")));
+    }
+    await fresh();
     await fill("01012000", "1200");
     await both("白羊", "天秤");
     assert.equal(await p.innerText("#sun"), "摩羯座");
@@ -75,6 +82,30 @@ const engine = process.env.WEBKIT ? webkit : chromium;
     await p.tap('.reading-links a[href="#aspects"]');
     assert(await p.isVisible("#aspects p"));
     await p.click("#again");
+    await fresh();
+    await p.check("#unknown");
+    await p.fill("#date", "06041993");
+    await p.tap(".primary");
+    assert.equal(await p.innerText("#moon"), "天秤座");
+    assert.equal(await p.innerText("#asc"), "未能判定");
+    assert.equal(await p.innerText("#dsc"), "未能判定");
+    await p.click("#back");
+    assert(await p.isChecked("#unknown"));
+    assert.equal(await p.inputValue("#city"), "香港");
+    await p.uncheck("#unknown");
+    await p.tap("#cityOpen");
+    await p.getByRole("option", { name: /Toronto/ }).tap();
+    await fill("05041993", "0000");
+    await both("射手", "雙子");
+    await p.click("#back");
+    assert.equal(await p.inputValue("#city"), "多倫多");
+    await fill("03112024", "0130");
+    assert(await p.isVisible("#occurrence"));
+    await p.selectOption("#occurrence", "1");
+    await p.tap(".primary");
+    await both("處女", "雙魚");
+    await p.click("#again");
+    await fresh();
     await fill("13051979", "0345");
     assert.match(await p.innerText("#error"), /不存在/);
     assert(!(await p.isVisible("#result")));
@@ -108,7 +139,7 @@ const engine = process.env.WEBKIT ? webkit : chromium;
       engine.name(),
       base,
       await p.title(),
-      "Passed canonical, sister site, sample, navigation, Hong Kong gap and both folds, date-only cusp and no new requests.",
+      "Passed canonical, sister site, Hong Kong default, unknown time, Toronto, edit, reset, navigation, Hong Kong gap and both folds, date-only cusp and no new requests.",
     );
   } finally {
     await b.close();

@@ -137,11 +137,12 @@ const { chromium } = require("playwright-core"),
       }
       async function reset() {
         await p.click("#again");
-        for (const id of ["date", "time", "city", "zone", "lat", "lon"]) {
+        for (const id of ["date", "time", "zone", "lat", "lon"]) {
           const field = p.locator("#" + id);
           if (await field.count())
             assert.equal(await field.inputValue(), "", id);
         }
+        assert.equal(await city.inputValue(), "香港");
         assert(!(await manual.isChecked()) && !(await unknown.isChecked()));
         assert(!(await p.isVisible("#result")));
       }
@@ -151,7 +152,8 @@ const { chromium } = require("playwright-core"),
       );
       assert((await time.isVisible()) && (await city.isVisible()));
       assert.equal(await time.inputValue(), "");
-      assert.equal(await city.inputValue(), "");
+      assert.equal(await city.inputValue(), "香港");
+      await city.fill("");
       assert.equal(await submit.count(), 1);
       assert.equal(await p.locator("#known,#role").count(), 0);
       for (const x of [
@@ -450,6 +452,7 @@ const { chromium } = require("playwright-core"),
       await angles();
       assert.doesNotMatch(await signOf("moon"), /未能判定/);
       await reset();
+      await city.fill("");
       await date.fill("05041993");
       await submit.click();
       await angles();

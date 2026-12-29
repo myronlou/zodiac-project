@@ -16,7 +16,7 @@ Zodiac is the Western astrology sister site of [八字命盤 · BaZi](https://my
 
 ## Try a chart
 
-Use the **fictional example** above. Enter **01/01/2000** (DD/MM/YYYY), **12:00** local time and **Hong Kong**. Select **查看我的解讀**. On a phone or desktop, use the section links to move through the reading.
+Use the **fictional example** above. Enter **01/01/2000** (DD/MM/YYYY), **12:00** local time and keep the default city of **Hong Kong**. Select **查看我的解讀**. On a phone or desktop, use the section links to move through the reading.
 
 | Position | Example | What the reading explores |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Use the **fictional example** above. Enter **01/01/2000** (DD/MM/YYYY), **12:00*
 
 ## Time, place and privacy
 
-- **Date only** checks the possible Sun signs for that birthday worldwide. On a boundary you may see two alternatives. A birthplace without a time narrows the calculation to a local day and adds Moon candidates.
+- **Date only** (clear the city and leave the time blank) checks the possible Sun signs for that birthday worldwide. On a boundary you may see two alternatives. A birthplace without a time narrows the calculation to a local day and adds Moon candidates.
 - **Time and place** let the app calculate the Ascendant and Descendant automatically. Search 253 cities and districts in Chinese or English, or enter coordinates and an IANA time zone. Enter the local clock time as recorded. A repeated hour needs confirmation. A skipped time is rejected.
 - **Limits** include historical time-zone coverage on the device, city-centre coordinates and uncertain birth times. Even minutes can matter near a boundary. Horizon angles are omitted at latitudes of 66° or more north or south.
 - **Privacy** — GitHub Pages serves static files. The app calculates in the browser, with no account, analytics, external location lookup or storage of birth details. Use fictional data when sharing screenshots or issues.

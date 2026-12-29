@@ -138,13 +138,15 @@ const catalog = ["reading-title", "deep", "axisText"];
       }
       await page.fill("#date", "05041993");
       await page.fill("#time", "1200");
-      await page.fill("#city", "香港");
+      assert.equal(await page.inputValue("#city"), "香港");
       await page.click(".primary");
       await exercise(chart);
       await page.click("#chart > summary");
       await click("chart");
       assert(await page.isVisible("#sun"));
       await clear();
+      assert.equal(await page.inputValue("#city"), "香港");
+      await page.fill("#city", "");
       await page.fill("#date", "05041993");
       await page.click(".primary");
       await exercise(birthday);

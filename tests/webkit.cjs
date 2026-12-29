@@ -29,6 +29,7 @@ const assert = require("node:assert/strict");
       p.on("request", (r) => req.push(r.url()));
       await p.locator("#date").pressSequentially("05041993");
       await p.locator("#time").pressSequentially("1200");
+      assert.equal(await p.inputValue("#city"), "香港");
       await p.fill("#city", "Hong K");
       if (isMobile) await p.locator("#options [role=option]").first().tap();
       else {
@@ -59,6 +60,8 @@ const assert = require("node:assert/strict");
       await p.click(".primary");
       assert.match(await p.innerText("#asc"), /處女/);
       await p.click("#again");
+      assert.equal(await p.inputValue("#city"), "香港");
+      await p.fill("#city", "");
       await p.fill("#date", "20/03/2024");
       await p.click(".primary");
       assert.match(await p.innerText("#asc"), /未能判定/);

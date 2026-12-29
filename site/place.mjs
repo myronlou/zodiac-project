@@ -36,7 +36,10 @@ export function cityPicker(input, list, toggle) {
   function open() {
     if (input.disabled) return;
     close();
-    results = findCities(input.value).slice(0, 24);
+    // Opening the default should still offer other cities for a quick switch.
+    const isDefault = input.value === input.defaultValue;
+    if (isDefault) input.select();
+    results = findCities(isDefault ? "" : input.value).slice(0, 24);
     const nodes = results.map((c, i) => {
       const li = document.createElement("li");
       li.id = "city-option-" + i;
@@ -62,7 +65,7 @@ export function cityPicker(input, list, toggle) {
     list.scrollTop = 0;
   }
   input.addEventListener("input", () => {
-    if (resolveCity(input.value)) close();
+    if (!input.value.trim() || resolveCity(input.value)) close();
     else if (document.activeElement === input) open();
   });
   input.onclick = open;
