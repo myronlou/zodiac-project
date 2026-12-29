@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite Zodiac Project and credit @myronlou. See LICENSE for software and text reuse."
+type: software
+title: "Zodiac Project · 星座命盤與性格解讀"
+authors:
+  - name: "@myronlou"
+repository-code: "https://github.com/myronlou/zodiac-project"
+url: "https://myronlou.github.io/zodiac-project/"
+abstract: "A browser-based tropical natal chart calculator and Traditional Chinese guide to zodiac personality interpretations."
+keywords:
+  - tropical zodiac
+  - Traditional Chinese
+  - natal chart
+  - ascendant
+  - descendant

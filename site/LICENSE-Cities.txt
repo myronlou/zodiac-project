@@ -1,0 +1,22 @@
+城市資料來源及授權 / City data credit and licence
+
+GeoNames geographical database © GeoNames contributors
+https://www.geonames.org/
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Source files from https://download.geonames.org/export/dump/
+cities15000.zip, HK.zip, TW.zip
+Field definitions and source licence
+https://download.geonames.org/export/dump/readme.txt
+
+The offline list in cities.mjs is an edited subset of GeoNames populated
+places. This project selected and reordered entries, supplied Traditional
+Chinese labels, edited English labels and added search aliases. The GeoNames
+IDs, WGS84 coordinates and IANA time zone identifiers are retained. The
+adapted data is available under CC BY 4.0. GeoNames does not endorse this
+project. The data is supplied as is without warranty of accuracy or completeness.
+
+本站從 GeoNames 節選及重排居民點資料，整理中英文名稱並新增搜尋別名。
+各筆保留 GeoNames 編號、WGS84 經緯度和 IANA 時區識別碼。改編資料依
+CC BY 4.0 授權。座標為地名代表點，僅供參考，未必是實際出生地點。

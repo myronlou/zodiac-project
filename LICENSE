@@ -1,0 +1,44 @@
+Zodiac Project · 星座命盤與性格解讀
+Copyright © 2026 @myronlou
+
+Different terms apply to the software and the writing. When distributing
+both, follow both licenses.
+
+1. Software — MIT
+
+The project's original program code, calculation and selection logic,
+styles, scripts and tests are under the MIT License in LICENSES/MIT.txt.
+Include the copyright and permission notices in copies or substantial
+portions of the software.
+
+2. Original writing and documentation — CC BY 4.0
+
+The original website copy, explanations, wording of readings, documentation
+and original graphics and example screenshots are licensed by @myronlou
+under Creative Commons Attribution 4.0 International. This includes original
+prose in source-code strings and the corresponding text shown in reports.
+
+You may share and adapt this material, including commercially. Credit the
+creator, identify the project, link the source and license where reasonably
+practicable, preserve required notices and indicate changes. Do not imply
+endorsement. The full license is in LICENSES/CC-BY-4.0.txt and at
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Suggested attribution
+
+“Zodiac Project · 星座命盤與性格解讀” by @myronlou
+https://github.com/myronlou/zodiac-project
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+3. Other material
+
+Astronomy Engine retains the MIT notice in site/LICENSE-Astronomy.txt.
+Styles adapted from BaZi Project retain site/LICENSE-BaZi.txt. Interface
+wording was adapted for a Western zodiac chart from BaZi Project by
+@myronlou, https://github.com/myronlou/bazi-project (CC BY 4.0).
+Adapted GeoNames data retains CC BY 4.0 attribution in site/LICENSE-Cities.txt.
+
+These grants cover only material the author has the right to license.
+They do not claim rights in personal inputs, facts, traditional concepts,
+public-domain material or linked works. Third-party material retains its
+own terms. Copyright exceptions and limitations remain available.
