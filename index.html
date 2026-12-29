@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="輸入公曆生日，閱讀十二星座的優點、缺點與相處方式。加上出生時間和城市，自動計算太陽、月亮、上升與下降星座，了解情緒反應和做事習慣。繁體中文解讀，出生資料留在瀏覽器。"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'"
+    />
+    <title>免費星座命盤｜十二星座性格、太陽、月亮、上升與下降星座</title>
+    <link rel="canonical" href="https://myronlou.github.io/zodiac-project/" />
+    <meta name="author" content="@myronlou" />
+    <meta name="theme-color" content="#304e63" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_HK" />
+    <meta
+      property="og:title"
+      content="免費星座命盤｜十二星座性格、太陽、月亮、上升與下降星座"
+    />
+    <meta
+      property="og:description"
+      content="輸入公曆生日，閱讀十二星座的優點、缺點與相處方式。加上出生時間和城市，自動計算太陽、月亮、上升與下降星座，了解情緒反應和做事習慣。繁體中文解讀，出生資料留在瀏覽器。"
+    />
+    <meta
+      property="og:url"
+      content="https://myronlou.github.io/zodiac-project/"
+    />
+    <meta
+      property="og:image"
+      content="https://myronlou.github.io/zodiac-project/preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="免費星座命盤與十二星座性格解讀，包含太陽、月亮、上升和下降星座"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="免費星座命盤｜十二星座性格、太陽、月亮、上升與下降星座"
+    />
+    <meta
+      name="twitter:description"
+      content="輸入公曆生日，閱讀十二星座的優點、缺點與相處方式。加上出生時間和城市，自動計算太陽、月亮、上升與下降星座，了解情緒反應和做事習慣。繁體中文解讀，出生資料留在瀏覽器。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://myronlou.github.io/zodiac-project/preview.png"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./sky.svg" />
+    <script defer src="./astronomy.js"></script>
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <main class="page welcome">
+      <header class="page-title">
+        <div>
+          <h1 id="heading" tabindex="-1">免費星座命盤與性格解讀</h1>
+          <p id="intro">
+            從生日看太陽星座的優點、缺點和相處方式。加上出生時間和城市，自動計算月亮、上升和下降星座。
+          </p>
+        </div>
+        <button id="back" hidden>修改資料</button>
+      </header>
+      <noscript>請啟用 JavaScript 在瀏覽器內排盤。</noscript>
+      <div id="home">
+        <form class="panel birth-form" autocomplete="off" novalidate>
+          <h2 id="birth-heading">你的出生資料</h2>
+          <div class="birth-fields">
+            <div class="field">
+              <label for="date"
+                >出生日期（公曆）<span aria-hidden="true"> *</span></label
+              >
+              <input
+                id="date"
+                inputmode="numeric"
+                placeholder="DD/MM/YYYY"
+                aria-describedby="format error"
+                required
+              />
+              <button
+                type="button"
+                class="icon"
+                id="picker"
+                aria-label="開啟日曆"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M7 3v4M17 3v4M3 10h18" />
+                </svg>
+              </button>
+              <input
+                id="calendar"
+                type="date"
+                min="1900-01-01"
+                aria-label="日曆選擇日期"
+                tabindex="-1"
+              />
+            </div>
+            <div class="field">
+              <label for="time">出生時間（24 小時制）</label>
+              <input
+                id="time"
+                inputmode="numeric"
+                placeholder="HH:MM"
+                aria-describedby="format error"
+              />
+              <svg
+                class="icon clock"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+            <div class="field" id="citybox">
+              <label for="city">出生城市</label>
+              <input
+                id="city"
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="options"
+                aria-expanded="false"
+                aria-describedby="format error"
+                placeholder="香港、Toronto…"
+              />
+              <button
+                type="button"
+                tabindex="-1"
+                class="icon toggle"
+                id="cityOpen"
+                aria-label="顯示城市選項"
+              >
+                <span></span>
+              </button>
+              <ul
+                id="options"
+                role="listbox"
+                aria-label="符合的出生城市"
+                hidden
+              ></ul>
+            </div>
+            <div class="checks">
+              <label><input type="checkbox" id="unknown" />出生時間不詳</label>
+              <label><input type="checkbox" id="manual" />自訂出生地</label>
+            </div>
+          </div>
+          <fieldset id="custom" hidden disabled>
+            <legend>自訂出生地</legend>
+            <p class="fine muted">
+              輸入出生地的 IANA
+              時區。上升與下降還需要經緯度，南緯、西經請用負數。
+            </p>
+            <div class="birth-fields">
+              <div class="field wide">
+                <label for="zone">出生地時區</label
+                ><input
+                  id="zone"
+                  placeholder="Asia/Hong_Kong"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="lat">緯度（−90 至 90）</label
+                ><input type="text" id="lat" placeholder="22.27832" />
+              </div>
+              <div class="field">
+                <label for="lon">經度（−180 至 180）</label
+                ><input type="text" id="lon" placeholder="114.17469" />
+              </div>
+            </div>
+          </fieldset>
+          <p class="fine muted" id="format">
+            當地時分及城市可算上升和下降。城市可用中英文搜尋。時間不詳可留空。
+          </p>
+          <p class="fine muted">排盤在你的瀏覽器內完成，出生資料不會上傳。</p>
+          <div id="fold" class="field" hidden>
+            <label for="occurrence">重複時段</label
+            ><select id="occurrence" aria-describedby="error"></select>
+          </div>
+          <p id="error" role="alert"></p>
+          <button class="primary" type="submit">查看我的解讀</button>
+        </form>
+        <details id="catalog" class="reference">
+          <summary>直接認識十二星座</summary>
+          <p class="fine muted">
+            以下是各太陽星座的一般介紹，沒有套用個人出生資料。
+          </p>
+          <div id="browse"></div>
+        </details>
+      </div>
+      <article id="result" hidden></article>
+      <aside>
+        <details class="reference" id="sources">
+          <summary>計算方法與參考資料</summary>
+          <p>
+            <a href="https://www.hkastrologyclub.hk/blog_astro"
+              >香港星舍 · 十二星座</a
+            >
+            ·
+            <a href="https://www.hkastrologyclub.hk/newsletter/issue15.pdf"
+              >太陽與上升</a
+            >
+            · <a href="https://www.aoa.co/?p=668">日月與認同</a> ·
+            <a href="https://www.thenewslens.com/article/89456">元素與性質</a>
+          </p>
+          <p>
+            以春分點為 0°，每 30°
+            為一個回歸黃道星座，與天空中不等大的星座天區有別。天體用地心視黃經，轉為當日真黃道座標。上升、下降是黃道與東、西地平圈的交點，相差
+            180°。
+          </p>
+          <p>
+            時區按裝置的 IANA
+            資料換算。城市使用市中心附近座標，歷史時區可能有出入。支援 1900
+            年至今天，緯度絕對值達 66° 便省略交點。只填生日時，用 UTC+14 至
+            UTC−12 的 50
+            小時範圍檢查太陽是否換座。裝置時區只用來判定今天。另選時區但時間不詳時逐分鐘找出有效時段，以各段首尾估算日月經過的星座。極接近交界時，微小時間或星曆差異都可能改變結果。
+          </p>
+          <p>
+            行星代表生活功能，星座代表表達風格，宮位代表生活領域。本站不分宮。相位取五個天體之間的最短夾角，採
+            0°、60°、90°、120°、180° 各 ±4°，屬本站選擇。
+          </p>
+          <p>
+            <a href="https://pweb.cwa.gov.tw/PopularScience/kids/as/as_11.html"
+              >中央氣象署</a
+            >
+            ·
+            <a href="https://www.astro.com/astrology/in_signs_f.htm?lang=z"
+              >Astrodienst 十二星座</a
+            >
+            · <a href="https://www.aoa.co/?p=705">日月與上升</a> ·
+            <a href="https://www.aoa.co/?p=662">上升與下降</a> ·
+            <a href="https://hkastrologyclub.hk/postid/401260219">香港星舍</a> ·
+            <a href="https://doi.org/10.1016/j.paid.2005.11.017">人格研究</a>
+          </p>
+          <p>
+            <a href="https://www.aoa.co/?p=278">三種模式</a> ·
+            <a href="https://www.aoa.co/?p=653">元素與關係</a> ·
+            <a href="https://www.astro.com/astrology/in_planets1_z.htm">行星</a>
+            ·
+            <a href="https://www.astro.com/astrology/in_house1_z.htm">宮位</a> ·
+            <a href="https://www.astro.com/astrology/in_aspect_z.htm">相位</a> ·
+            <a href="https://doi.org/10.1038/318419a0">雙盲研究</a>
+          </p>
+          <p>
+            本站程式碼採 MIT 授權，原創解讀採 CC BY 4.0。分享時請保留署名及<a
+              href="https://github.com/myronlou/zodiac-project/blob/main/LICENSE"
+              >授權說明</a
+            >。
+          </p>
+          <a href="https://github.com/cosinekitty/astronomy"
+            >Astronomy Engine 2.1.19</a
+          >
+          · <a href="./LICENSE-Astronomy.txt">Don Cross / MIT</a>
+          <p>
+            <a href="https://www.hko.gov.hk/tc/gts/time/24solarterms.htm"
+              >香港天文台 · 黃經</a
+            >
+            ·
+            <a href="https://aa.usno.navy.mil/faq/GAST"
+              >美國海軍天文台 · 恆星時</a
+            >
+            · <a href="https://www.iana.org/time-zones">IANA 歷史時區</a>
+          </p>
+          <p>
+            <a href="./LICENSE-Cities.txt">城市資料 · GeoNames（CC BY 4.0）</a>
+            · <a href="./LICENSE-BaZi.txt">八字專案樣式 · MIT</a>
+          </p>
+          <p>
+            表單和排版沿用
+            <a href="https://github.com/myronlou/bazi-project"
+              >@myronlou 的八字專案</a
+            >，提示語按星座排盤改寫。原作文字採
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+            >。
+          </p>
+        </details>
+      </aside>
+      <footer>
+        <div id="note" hidden>
+          星座象徵供自我觀察，未有可靠科學證據支持以星座判定人格。
+        </div>
+        <div class="credit">
+          <span
+            >原創解讀 ©
+            <a href="https://github.com/myronlou/zodiac-project"
+              >@myronlou</a
+            ></span
+          ><a href="https://myronlou.github.io/bazi-project/"
+            >姊妹網站 · 八字命盤 BaZi</a
+          >
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
